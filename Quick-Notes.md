@@ -1,3 +1,5 @@
+```sql
+
 CREATE OR REPLACE FUNCTION is_action_filtered_by_failure_reason (
   p_action_id             NUMBER,
   p_failure_reason_ids    VARCHAR2
@@ -25,3 +27,5 @@ END is_action_filtered_by_failure_reason;
 IF NOT is_action_filtered_by_failure_reason(rec.action_id, rec.failure_reason_ids) THEN
   PIPE ROW(action_record(rec.action_id, rec.action_text));
 END IF;
+
+```
